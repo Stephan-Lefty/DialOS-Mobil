@@ -214,7 +214,12 @@ android {
     sourceSets["main"].assets.srcDir(generatedAssetsDir)
 
     packaging {
-        jniLibs.useLegacyPackaging = true
+        // false ist fuer die 16-KB-Speicherseiten noetig: Die nativen
+        // Bibliotheken werden dann unkomprimiert und auf 16 KB zipalign-t im
+        // APK abgelegt und zur Laufzeit direkt per mmap geladen, statt beim
+        // Installieren ausgepackt zu werden. Kostet etwas APK-Groesse (die
+        // .so bleiben unkomprimiert), ist aber Teil der Pflicht ab 1.2.2027.
+        jniLibs.useLegacyPackaging = false
     }
 
     bundle {
@@ -241,7 +246,17 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
 
     // Offline-Spracherkennung (dieselbe Engine wie im DialOS-Desktop)
-    implementation("com.alphacephei:vosk-android:0.3.47@aar")
+    //
+    // 0.3.75 statt 0.3.47 wegen der 16-KB-Speicherseiten (Pflicht ab
+    // 1.2.2027): Erst ab 0.3.70 liefert Vosk eine libvosk.so, deren
+    // LOAD-Segmente auf 16 KB (0x4000) ausgerichtet sind - 0.3.47 war auf
+    // 4 KB (0x1000) ausgerichtet und war der einzige Blocker. Die Java-API
+    // ist eine echte Obermenge der 0.3.47 (nur zwei neue Recognizer-Methoden
+    // dazu, nichts entfernt, was VoiceEngine braucht). ACHTUNG: Das ist ein
+    // Sprung der Erkennungs-Engine - die am Gerät gemessene Aktivierungswort-
+    // Schwelle und die Vosk-Regressionsfaelle sind damit neu zu pruefen,
+    // siehe TODO.md.
+    implementation("com.alphacephei:vosk-android:0.3.75@aar")
     implementation("net.java.dev.jna:jna:5.13.0@aar")
 
     testImplementation("junit:junit:4.13.2")

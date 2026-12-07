@@ -1102,7 +1102,62 @@ associations; only the two items that need a decision are repeated here.
       section by section – translating section by section is how the
       backlog arose in the first place.
 
-- [ ] **Align native libraries to 16 KB memory pages.** The Play Console
+- [ ] **Align native libraries to 16 KB memory pages.**
+
+      **Update 2026-12-07 – done and measured on the build, on branch
+      `16-kb-speicherseiten`. Only the on-device measurement is left, which
+      is why it is not in `main` yet.**
+
+      First re-checked against the **current** build rather than trusting the
+      older note (`readelf -lW`, arm64-v8a): `libvosk.so` from 0.3.47 is still
+      4 KB aligned (all LOAD `0x1000`), `libjnidispatch.so` (jna 5.13.0)
+      already 64 KB (`0x10000`). **Vosk is still the sole blocker.**
+
+      Two changes on the branch:
+
+      - **`vosk-android` 0.3.47 → 0.3.75.** Its `libvosk.so` is aligned to
+        `0x4000` = 16 KB (0.3.70 already is, too). Re-measured inside the
+        built APK: arm64-v8a `libvosk.so` now `0x4000`. The Java API is a
+        strict **superset** of 0.3.47 (only `Recognizer.setEndpointerMode/
+        ‑Delays` and `TextProcessor` were added, nothing removed that
+        `VoiceEngine` uses) – the code compiles unchanged.
+      - **`jniLibs.useLegacyPackaging = false`.** The `.so` files are now
+        stored uncompressed (STORED) and 16-KB zip-aligned in the APK
+        (`zipalign -c -P 16`: "Verification successful"). APK size cost:
+        roughly 53 → 67 MB.
+
+      `./gradlew assembleRelease test` green, **101 tests** passing, lint
+      green. **`versionCode` is already 26 (0.6.20)** – do not bump it again,
+      the fix rides along in the same, not-yet-published 0.6.20.
+
+      **Only 64-bit counts:** `armeabi-v7a` stays at 4 KB (`0x1000`) and that
+      is correct – the 16 KB requirement applies to 64-bit devices only, no
+      32-bit device uses 16 KB pages. x86_64 only exists in the debug build.
+
+      **What is still missing and only works on the device – hence a branch,
+      not `main`:** the jump across 28 versions of the recogniser voids the
+      wake-phrase threshold measured on 2026-09-21
+      (`CommandParser.WAKE_MIN_RATIO = 0.70`). The unit tests are green but
+      check against **recorded 0.3.47 output** (the Vosk regression cases in
+      `CommandParserTest`, the numbers in `NummerMitEinleitungTest`) – whether
+      0.3.75 produces the same text on the device is unmeasured. Before
+      merging and publishing 0.6.20:
+
+      1. **Re-measure** the wake phrase on the device (like the field test on
+         2026-09-21 on the Motorola edge 50 neo); adjust `WAKE_MIN_RATIO` and
+         the regression cases to the new engine.
+      2. Verify Vosk **loads in a 16 KB environment** (emulator image with
+         16 KB pages) – this proves it runs, not just that it is aligned.
+      3. Reconcile the misrecognition table against the new engine.
+
+      Only once that is green: merge `16-kb-speicherseiten` into `main` and
+      build 0.6.20. This is its own measurement step, not a passing update.
+
+      ---
+
+      _Original finding from 2026-09-21 (still valid):_
+
+      The Play Console
       flags this under "For your next release" as *Action required*: on
       devices with a 16 KB memory page size the app may crash, or fail to
       install at all. For this audience a silent crash on startup would be

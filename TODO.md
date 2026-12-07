@@ -662,6 +662,66 @@
       erledigen, dann ist Ende Januar frei.
 
 - [ ] **16-KB-Speicherseiten: Umstellung für 0.6.20 – Stichtag 1.2.2027.**
+
+      **Update 07.12.2026 – umgesetzt und am Build gemessen, auf dem Zweig
+      `16-kb-speicherseiten`. Es fehlt nur noch die Gerätemessung, darum
+      liegt es noch nicht in `main`.**
+
+      Zuerst am **aktuellen** Build nachgeprüft, nicht dem drei Wochen alten
+      Stand geglaubt (`readelf -lW`, arm64-v8a): `libvosk.so` aus 0.3.47 ist
+      weiter 4-KB-ausgerichtet (alle LOAD `0x1000`), `libjnidispatch.so`
+      (jna 5.13.0) schon 64-KB (`0x10000`). **Vosk ist unverändert der
+      einzige Blocker.**
+
+      Zwei Änderungen auf dem Zweig:
+
+      - **`vosk-android` 0.3.47 → 0.3.75.** Deren `libvosk.so` ist mit
+        `0x4000` = 16 KB ausgerichtet (0.3.70 wäre auch schon so). Nach dem
+        Build im APK nachgemessen: arm64-v8a `libvosk.so` jetzt `0x4000`. Die
+        Java-API ist eine echte **Obermenge** der 0.3.47 (nur
+        `Recognizer.setEndpointerMode/‑Delays` und `TextProcessor` kamen
+        dazu, nichts entfernt, was `VoiceEngine` nutzt) – der Code kompiliert
+        unverändert.
+      - **`jniLibs.useLegacyPackaging = false`.** Die `.so` liegen jetzt
+        unkomprimiert (STORED) und 16-KB-zipalign-t im APK
+        (`zipalign -c -P 16`: „Verification successful"). Kostet APK-Größe:
+        rund 53 → 67 MB.
+
+      `./gradlew assembleRelease test` grün, **101 Tests** ohne Fehler, Lint
+      grün. **`versionCode` steht bereits auf 26 (0.6.20)** – nicht noch
+      einmal hochsetzen, der Fix fährt in derselben, noch nicht
+      veröffentlichten 0.6.20 mit.
+
+      **Nur 64-Bit zählt:** `armeabi-v7a` bleibt bei 4 KB (`0x1000`) und das
+      ist richtig – die 16-KB-Pflicht gilt nur für 64-Bit-Geräte, kein
+      32-Bit-Gerät nutzt 16-KB-Seiten. x86_64 steckt ohnehin nur im
+      Debug-Build.
+
+      **Was noch fehlt und nur am Gerät geht – deshalb ein Zweig, keine
+      `main`:** Der Sprung über 28 Versionen der Erkennungs-Engine macht die
+      am 21.09.2026 gemessene Aktivierungswort-Schwelle
+      (`CommandParser.WAKE_MIN_RATIO = 0.70`) hinfällig. Die Unit-Tests sind
+      grün, prüfen aber gegen **aufgezeichnete 0.3.47-Ausgaben** (die
+      Vosk-Regressionsfälle in `CommandParserTest`, die Zahlen in
+      `NummerMitEinleitungTest`) – ob 0.3.75 am Gerät dieselben Texte
+      liefert, ist ungemessen. Vor dem Zusammenführen und der
+      Veröffentlichung von 0.6.20 zu tun:
+
+      1. Aktivierungswort am Gerät **neu messen** (wie der Realtest vom
+         21.09.2026 auf dem Motorola edge 50 neo), `WAKE_MIN_RATIO` und die
+         Regressionsfälle an die neue Engine anpassen.
+      2. Prüfen, dass Vosk in einer **16-KB-Umgebung** lädt (Emulator-Abbild
+         mit 16-KB-Seiten) – das belegt den Betrieb, nicht nur die
+         Ausrichtung.
+      3. Die Verhörer-Tabelle gegen die neue Engine abgleichen.
+
+      Erst wenn das grün ist: `16-kb-speicherseiten` nach `main` und 0.6.20
+      bauen. Das ist ein eigener Mess-Schritt, kein Nebenbei-Update.
+
+      ---
+
+      _Ursprünglicher Befund vom 14.11.2026 (weiterhin gültig):_
+
       Beim ersten Produktions-Release (14.11.2026) meldete die Vorschau einen
       **Fehler**: „Deine App unterstützt keine Speicherseiten mit 16 KB."
       0.6.19 ging per „Trotzdem fortfahren" trotzdem raus, weil Googles
