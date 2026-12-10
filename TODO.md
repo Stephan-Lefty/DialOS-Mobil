@@ -580,6 +580,38 @@
       Video. Den Weg zu dieser Einstellung **am Gerät nachsehen**, nicht
       aus dem Gedächtnis schreiben.
 
+- [ ] **Einrichtungsvideo: nur noch in Abschnitten aufnehmen – gemessen am
+      10.12.2026.** Vier Takes am Stück, alle vier unbrauchbar. Der
+      Drehplan dazu steht in
+      [docs/video-drehplan.md](docs/video-drehplan.md).
+
+      **Der Befund:** Nach einem Anruf kommt das Mikrofon **des
+      Bildschirmrekorders** nicht zuverlässig zurück. In zwei von vier
+      Takes blieb die Tonspur bis zum Ende leer – einmal 88 Sekunden,
+      gemessen bei −85,9 dB RMS und −47,4 dB Spitze, also digitale Stille
+      und nichts, was sich durch Verstärken retten ließe. In den anderen
+      beiden Takes kam der Ton nach dem Auflegen zurück. Es ist nicht
+      vorhersagbar.
+
+      **Nicht zu verwechseln mit dem widerlegten Verdacht weiter unten:**
+      Die App hört während einer Aufnahme normal weiter – das Protokoll
+      schrieb Stephans Erzählung Wort für Wort mit, während der Rekorder
+      nichts aufzeichnete. Betroffen ist der Rekorder, nicht die
+      Erkennung.
+
+      **Folge fürs Drehbuch:** Der Satz, man „hört das Klicken und das
+      Ende der Verbindung" beim Auflegen per Ein/Aus-Taste, ist mit dieser
+      Aufnahmeweise **nicht einlösbar**. Das Auflegen bleibt im Bild
+      zeigbar, die Erklärung gehört in eine eigene Aufnahme.
+
+      **Zweiter Befund, kleiner:** Ein `pm clear` kann das platzierte
+      Widget verwaisen lassen – am 10.12.2026 verschwand dabei die ganze
+      Startbildschirmseite. Erst zurücksetzen, dann das Widget platzieren.
+
+      **Dritter Befund:** Einstufiges `loudnorm` übersteuert; die
+      Gegenprobe ergab +0,59 dB. Zweistufig arbeiten (messen, dann mit den
+      gemessenen Werten normalisieren).
+
 - [ ] **„Alle Apps schließen" beendet die Sprachsteuerung lautlos –
       gefunden am 24.11.2026.** Beim Aufnehmen eines Videos fiel auf, dass
       die App auf „Heinz Müller" nicht mehr reagierte. Die Suche ging

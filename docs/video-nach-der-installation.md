@@ -4,6 +4,12 @@ Drehbuch und Aufnahmeweg, Stand 24.11.2026. Stephans Wunsch: ein Video zur
 aktuellen Fassung, das zeigt – und hören lässt –, was nach dem
 Herunterladen geschieht.
 
+> **Zum Aufnehmen bitte [video-drehplan.md](video-drehplan.md) benutzen.**
+> Dieses Dokument begründet, *was* gesagt wird; der Drehplan sagt Schritt
+> für Schritt, *wie* aufgenommen wird – in kurzen Abschnitten statt am
+> Stück. Vier Takes am Stück sind am 10.12.2026 gescheitert, die Gründe
+> stehen weiter unten.
+
 ## Die Vorgabe, aus der sich alles andere ergibt
 
 **Das Video muss mit ausgeschaltetem Bildschirm funktionieren.**
@@ -113,6 +119,44 @@ Dazu drei kleinere Befunde:
 47–62 s und 109–121 s, insgesamt rund 60 Sekunden Stille in 124. Wer frei
 spricht, unterschätzt das. Lieber kurz sammeln, dann sprechen – eine Pause
 vor dem Satz ist besser als eine mittendrin.
+
+## Was der zweite Drehtag gelehrt hat (10.12.2026)
+
+An diesem Tag entstanden zwei Takes. Beide sind unbrauchbar, aber sie haben
+den entscheidenden technischen Befund geliefert.
+
+**Während einer stehenden Telefonverbindung nimmt der Bildschirmrekorder
+keinen Ton auf.** Gemessen an beiden Takes mit `silencedetect`: Die Tonspur
+verstummt exakt in dem Moment, in dem der Anruf steht (Audio-Modus wechselt
+auf 2/IN_CALL), und zwar vollständig – weder das Gespräch noch die
+gesprochene Begleitung werden aufgezeichnet. Das ist eine
+Datenschutz-Sperre von Android gegen das Mitschneiden von Anruf-Audio, am
+Gerät nicht abschaltbar. **Das ist nicht derselbe Punkt wie der am
+24.11. widerlegte Mikrofon-Konflikt**: Die App-Spracherkennung und der
+Rekorder vertragen sich sehr wohl. Was nicht geht, ist Aufnehmen,
+*während eine Telefonverbindung besteht*.
+
+**Der Ton kehrt nach dem Auflegen zurück.** Der erste Take beweist es: ab
+dem Gesprächsende wieder Stimme. Der zweite Take verstummte dagegen bis zum
+Schluss – nicht wegen der Sperre, sondern weil nach dem Anruf bewusst nichts
+mehr gesprochen wurde. Daraus der Ablauf-Schluss: Anruf-Begleitung **vor**
+dem Wählen sprechen, während des Anrufs **schweigen** (es wird ohnehin
+nichts aufgenommen, und bei einem echten Gespräch redet man auch nicht),
+nach dem Auflegen weitersprechen.
+
+**Folge für Abschnitt 5b:** Der Satz, man „hört das Klicken und das Ende der
+Verbindung" beim Auflegen per Ein/Aus-Taste, ist mit dieser Aufnahmemethode
+**nicht einlösbar** – genau dieses Geräusch fällt in die stumme Anruf-Phase.
+Das Auflegen bleibt als Bild zeigbar, die Erklärung dazu gehört vor oder
+nach den Anruf, nicht hinein. Wer durchgehenden Ton über den Anruf hinweg
+will, muss den zweiten Weg gehen (Bild und Ton getrennt aufnehmen, siehe
+oben) – für diese Methode ist der Anruf-Teil systembedingt stumm.
+
+**Dazu noch der alte Bildfehler, wieder aufgetreten:** Das Intro (die ersten
+rund 20 Sekunden) lief über den privaten Startbildschirm mit sichtbaren
+Apps. Abhilfe: die Aufnahme erst starten, wenn die DialOS-App bereits offen
+auf dem Einrichtungsbildschirm steht, oder von einer neutralen
+Startbildschirmseite aus beginnen – nie über der privaten App-Sammlung.
 
 ## Das Drehbuch
 
